@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hex a Day 2027 — Interactive Campaign Map</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Hex a Day 2027</h1>
+      <div class="progress-wrap" title="Written hexes out of 365">
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <span id="progress-text">0 / 365</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Search hex, name, dungeon, NPC..."
+        aria-label="Search hexes"
+      />
+      <div class="filter-pills" role="group" aria-label="Filter hexes">
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill" data-filter="written">Written</button>
+        <button class="pill" data-filter="unwritten">Unwritten</button>
+        <button class="pill" data-filter="sunday">Sundays</button>
+        <button class="pill" data-filter="dungeons">Dungeons</button>
+        <button class="pill" data-filter="npcs">NPCs</button>
+      </div>
+      <div class="map-actions">
+        <label class="toggle-label">
+          <input type="checkbox" id="toggle-coords" checked />
+          <span>Coords</span>
+        </label>
+        <button id="btn-zoom-out" title="Zoom out">−</button>
+        <button id="btn-zoom-reset" title="Fit map to view">Fit</button>
+        <button id="btn-zoom-in" title="Zoom in">+</button>
+        <button id="btn-refresh" title="Reload live data from Google Sheets">↻ Sync</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="status-banner" class="status-banner hidden"></div>
+
+  <main class="workspace">
+    <section class="map-viewport" id="map-viewport" aria-label="Hex map">
+      <div class="map-stage" id="map-stage">
+        <div class="hex-tiles-layer" id="hex-tiles-layer"></div>
+        <svg class="hex-hit-layer" id="hex-hit-layer"></svg>
+      </div>
+      <div class="map-hint">Scroll to zoom · Drag to pan · Click a hex to pin</div>
+    </section>
+
+    <aside class="inspector" id="inspector" aria-label="Hex details">
+      <div class="inspector-header">
+        <div>
+          <span class="hex-code" id="insp-hex-code">—</span>
+          <span class="badge badge-day" id="insp-day-badge"></span>
+          <span class="badge badge-sunday hidden" id="insp-sunday-badge">★ Sunday Landmark</span>
+        </div>
+        <button id="btn-unpin" class="btn-unpin hidden" title="Unpin hex (Esc)">Pinned ×</button>
+      </div>
+
+      <div id="insp-empty" class="insp-empty">
+        <p>Hover over any hex to preview its details, or click to pin it here.</p>
+      </div>
+
+      <div id="insp-content" class="insp-content hidden">
+        <h2 id="insp-name" class="insp-name"></h2>
+        <div id="insp-unwritten-notice" class="unwritten-notice hidden">
+          Uncharted hex — not yet written.
+        </div>
+
+        <div class="insp-section" id="sec-description">
+          <h3>Description</h3>
+          <p id="insp-description"></p>
+        </div>
+
+        <div class="insp-section" id="sec-dungeons">
+          <h3>Dungeon(s)</h3>
+          <ul id="insp-dungeons" class="tag-list"></ul>
+        </div>
+
+        <div class="insp-section" id="sec-npcs">
+          <h3>NPC(s)</h3>
+          <ul id="insp-npcs" class="tag-list"></ul>
+        </div>
+
+        <div class="insp-meta">
+          <div><span class="meta-label">Planned Date</span><span id="insp-planned-date">—</span></div>
+          <div><span class="meta-label">Date Created</span><span id="insp-date-created">—</span></div>
+        </div>
+
+        <details class="layers-details">
+          <summary>Tile Layers</summary>
+          <dl class="layers-list" id="insp-layers"></dl>
+        </details>
+      </div>
+    </aside>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="asset-manifest.js"></script>
+  <script src="fallback-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
