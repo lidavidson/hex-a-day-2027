@@ -35,6 +35,8 @@
   const inspHexCode = document.getElementById("insp-hex-code");
   const inspDayBadge = document.getElementById("insp-day-badge");
   const inspSundayBadge = document.getElementById("insp-sunday-badge");
+  const inspRegionWrap = document.getElementById("insp-region-wrap");
+  const inspRegion = document.getElementById("insp-region");
   const btnUnpin = document.getElementById("btn-unpin");
   const inspEmpty = document.getElementById("insp-empty");
   const inspContent = document.getElementById("insp-content");
@@ -126,6 +128,7 @@
     const idxDungeons = colIdx(["dungeon_s_in_hex", "dungeon_s", "dungeons", "dungeon"]);
     const idxNpcs = colIdx(["npc_s_mentioned_in_hex", "npc_s", "npcs", "npc"]);
     const idxCreated = colIdx(["date_created", "created"]);
+    const idxRegion = colIdx(["region", "area", "zone"]);
     const idxL0 = colIdx(["layer_0_base_", "layer_0_base", "layer_0", "base_tile", "layer0"]);
     const idxL1 = colIdx(["layer_1", "layer1"]);
     const idxL2 = colIdx(["layer_2", "layer2"]);
@@ -149,6 +152,7 @@
         dungeons: get(row, idxDungeons),
         npcs: get(row, idxNpcs),
         date_created: get(row, idxCreated),
+        region: get(row, idxRegion),
         layer0: get(row, idxL0) || "Hex - Base (blank).png",
         layer1: get(row, idxL1),
         layer2: get(row, idxL2),
@@ -370,6 +374,7 @@
       inspHexCode.textContent = "—";
       inspDayBadge.textContent = "";
       inspSundayBadge.classList.add("hidden");
+      inspRegionWrap.classList.add("hidden");
       inspEmpty.classList.remove("hidden");
       inspContent.classList.add("hidden");
       return;
@@ -379,6 +384,12 @@
     inspHexCode.textContent = `Hex ${h.hex_number}`;
     inspDayBadge.textContent = h.day ? `Day ${h.day}` : "Bonus Hex";
     inspSundayBadge.classList.toggle("hidden", !h.is_sunday);
+    if (h.region) {
+      inspRegion.textContent = h.region;
+      inspRegionWrap.classList.remove("hidden");
+    } else {
+      inspRegionWrap.classList.add("hidden");
+    }
 
     inspEmpty.classList.add("hidden");
     inspContent.classList.remove("hidden");
@@ -445,7 +456,7 @@
       else if (f === "npcs") match = Boolean(h.npcs);
 
       if (match && q) {
-        const hay = `${h.hex_number} ${h.day} ${h.name} ${h.description} ${h.dungeons} ${h.npcs}`.toLowerCase();
+        const hay = `${h.hex_number} ${h.day} ${h.region || ""} ${h.name} ${h.description} ${h.dungeons} ${h.npcs}`.toLowerCase();
         match = hay.includes(q);
       }
 
