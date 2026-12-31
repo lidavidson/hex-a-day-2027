@@ -149,6 +149,7 @@
       const hexNum = padHexNumber(get(row, idxHex));
       if (!hexNum) continue;
       const sunVal = get(row, idxSunday).toLowerCase();
+      const fogVal = get(row, idxFog).toLowerCase();
       out.push({
         hex_number: hexNum,
         day: get(row, idxDay),
