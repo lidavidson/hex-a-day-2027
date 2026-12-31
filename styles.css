@@ -477,3 +477,21 @@ body {
   border: 1px solid rgba(88, 196, 220, 0.4);
   font-weight: 600;
 }
+.insp-attribution {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--panel-border);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.insp-attribution a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.insp-attribution a:hover {
+  text-decoration: underline;
+}
+
