@@ -48,3 +48,10 @@ hex-a-day-2027/
 - You only need to enter the **PNG filename** (e.g., `Hex - Forest, conifer (lush).png` or `Buildings - Tower (red).png`)—`asset-manifest.js` automatically resolves which subfolder it lives in and whether it is a full `224 × 194` hex tile or a centered `Extras` overlay.
 - Leave any unused layer cell blank so nothing renders on that layer.
 - To reveal a hex, replace `Layer 0 (Base)` with your terrain tile and clear `Fog of War X.png` from `Layer 1`.
+
+## Credits & License
+
+* **Hex tiles & map art:** [2-Minute Tabletop](https://2minutetabletop.com/product/world-map-hex-tiles/) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)). Some river tiles have been modified to connect across hex edges.
+* **Region names:** © 2025 Noisms Games, used under fair use.
+* **Website code:** Gemini Helium.
+* **All other material:** © 2026 Rosefinch Studio.
