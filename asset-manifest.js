@@ -3019,5 +3019,9 @@ window.ASSET_MANIFEST = {
   "Hex - River 7 NE.png": {
     "path": "assets/Assets - 72 DPI (VTT)/Hex - River 7 NE.png",
     "isExtra": false
+  },
+  "Hex - River 1 SW.png": {
+    "path": "assets/Assets - 72 DPI (VTT)/Hex - River 1 SW.png",
+    "isExtra": false
   }
 };
