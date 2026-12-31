@@ -140,7 +140,6 @@
     const idxL1 = colIdx(["layer_1", "layer1"]);
     const idxL2 = colIdx(["layer_2", "layer2"]);
     const idxL3 = colIdx(["layer_3", "layer3"]);
-    const idxFog = colIdx(["fog_of_war", "fog", "fow"]);
 
     const get = (r, i) => (i >= 0 && i < r.length ? r[i].trim() : "");
     const out = [];
