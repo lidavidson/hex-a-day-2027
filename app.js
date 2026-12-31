@@ -3,6 +3,12 @@
   const MANIFEST = window.ASSET_MANIFEST || {};
   const FALLBACK = window.FALLBACK_HEX_DATA || [];
 
+  const FOG_TILES = [
+    "Fog of War 1.png",
+    "Fog of War 2.png",
+    "Fog of War 3.png",
+  ];
+
   const state = {
     hexes: new Map(), // hex_number -> data object
     pinnedHex: null,
@@ -129,10 +135,12 @@
     const idxNpcs = colIdx(["npc_s_mentioned_in_hex", "npc_s", "npcs", "npc"]);
     const idxCreated = colIdx(["date_created", "created"]);
     const idxRegion = colIdx(["region", "area", "zone"]);
+    const idxFog = colIdx(["fog_of_war", "fog", "fow"]);
     const idxL0 = colIdx(["layer_0_base_", "layer_0_base", "layer_0", "base_tile", "layer0"]);
     const idxL1 = colIdx(["layer_1", "layer1"]);
     const idxL2 = colIdx(["layer_2", "layer2"]);
     const idxL3 = colIdx(["layer_3", "layer3"]);
+    const idxFog = colIdx(["fog_of_war", "fog", "fow"]);
 
     const get = (r, i) => (i >= 0 && i < r.length ? r[i].trim() : "");
     const out = [];
@@ -157,6 +165,7 @@
         layer1: get(row, idxL1),
         layer2: get(row, idxL2),
         layer3: get(row, idxL3),
+        fog_of_war: fogVal === "true" || fogVal === "yes" || fogVal === "1",
       });
     }
     return out;
@@ -281,6 +290,10 @@
       tileEl.style.zIndex = String(Math.round(item.y * 10));
 
       const layers = [item.data.layer0, item.data.layer1, item.data.layer2, item.data.layer3];
+      if (item.data.fog_of_war) {
+        const randomFog = FOG_TILES[Math.floor(Math.random() * FOG_TILES.length)];
+        layers.push(randomFog);
+      }
       layers.forEach((layerVal) => {
         const asset = resolveAsset(layerVal);
         if (!asset) return;
@@ -429,6 +442,7 @@
       ["Layer 1", h.layer1],
       ["Layer 2", h.layer2],
       ["Layer 3", h.layer3],
+      ["Fog of War", h.fog_of_war ? "TRUE (random tile)" : "FALSE"],
     ]
       .map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v || "(empty)")}</dd>`)
       .join("");
