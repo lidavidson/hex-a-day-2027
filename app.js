@@ -227,7 +227,7 @@
   function splitList(str) {
     if (!str) return [];
     return str
-      .split(/[;,\n]+/)
+      .split(/[;\n]+/)
       .map((s) => s.trim())
       .filter(Boolean);
   }
